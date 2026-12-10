@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moesellz | Best Amazon Finds</title>
+<meta name="description" content="Moesellz: hand-picked Amazon finds for your desk, car, room, beauty routine and gift list. The products from my TikTok and Instagram videos, all in one place.">
+<meta name="theme-color" content="#f0384f">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+<!-- Social previews (TikTok / Instagram / iMessage link cards) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moesellz">
+<meta property="og:title" content="Moesellz | Best Amazon Finds">
+<meta property="og:description" content="The finds from my videos, all in one place. Tap any pick to shop it on Amazon.">
+<meta property="og:url" content="https://moesellz.netlify.app/">
+<meta property="og:image" content="https://moesellz.netlify.app/images/sunset-lamp-projection.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" as="image" href="/.netlify/images?url=/images/sunset-lamp-projection.jpg&w=640&fm=webp&q=82">
+
+<style>
+:root{
+  /* Brand palette: warm cream + ink, one coral→rose accent used everywhere */
+  --brand-1:#ff7a45;--brand-2:#f0384f;
+  --brand:linear-gradient(135deg,var(--brand-1),var(--brand-2));
+  --accent:#f0384f;--accent-soft:#ffe8e6;
+  --bg:#fbf7f3;--surface:#ffffff;--text:#17151c;--muted:#6c6670;--line:#efe7e1;
+  --chip:#f3ece6;--img-bg:#ffffff;
+  --shadow-sm:0 1px 2px rgba(23,21,28,.05),0 4px 14px rgba(23,21,28,.05);
+  --shadow-lg:0 2px 6px rgba(23,21,28,.06),0 18px 40px rgba(240,56,79,.14);
+  --radius:22px;--radius-sm:14px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --accent:#ff5a6c;--accent-soft:#3a1d22;
+    --bg:#121015;--surface:#1c1a20;--text:#f5f1ee;--muted:#a59fa8;--line:#2b2830;
+    --chip:#25222a;--img-bg:#ffffff;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-lg:0 18px 40px rgba(0,0,0,.45);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+
+/* ---------- Top bar with logo + search ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s;padding-top:env(safe-area-inset-top,0px)}
+.topbar.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 20px rgba(0,0,0,.04)}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.brand img{width:38px;height:38px;border-radius:11px;box-shadow:0 4px 12px rgba(240,56,79,.3);transition:transform .35s var(--ease)}
+.brand:hover img{transform:rotate(-8deg) scale(1.06)}
+.wordmark{font-weight:800;font-size:1.22rem;letter-spacing:-.03em}
+.wordmark span{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.search{position:relative;flex:1;max-width:460px;margin-left:auto}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:16px;padding:0 40px 0 42px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.search input::-webkit-search-cancel-button{display:none}
+.clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:var(--chip);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;display:none}
+.search.has-value .clear{display:block}
+@media (max-width:560px){.wordmark{display:none}}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding:40px 0 10px}
+.social-hello{display:none;margin:0 auto 16px;width:max-content;max-width:100%;padding:8px 16px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.9rem}
+.social-hello.show{display:block;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.035em;font-weight:800}
+h1 em{font-style:normal;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);margin:0 auto;max-width:32em;font-size:1.05rem}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:13px 24px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font-weight:700;box-shadow:0 10px 24px rgba(240,56,79,.3);transition:transform .25s var(--ease),box-shadow .25s}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(240,56,79,.4)}
+
+/* ---------- Section headings ---------- */
+section{padding:34px 0 8px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.sec-head h2{margin:0;font-size:1.5rem;letter-spacing:-.025em}
+.sec-head p{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+.count{color:var(--muted);font-size:.9rem;white-space:nowrap}
+
+/* ---------- Featured ---------- */
+.featured{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:820px){
+  .featured{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:4px 18px 16px;scrollbar-width:none}
+  .featured::-webkit-scrollbar{display:none}
+  .featured .card{flex:0 0 82%;scroll-snap-align:center}
+}
+.badge{position:absolute;top:14px;left:14px;z-index:2;background:var(--brand);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:6px 11px;border-radius:999px;box-shadow:0 4px 12px rgba(240,56,79,.35)}
+
+/* ---------- Filters ---------- */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -18px 18px;padding:2px 18px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;border:1.5px solid transparent;background:var(--chip);color:var(--text);padding:9px 18px;border-radius:999px;font:inherit;font-size:.93rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease),border-color .2s}
+.chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+.art{position:relative;aspect-ratio:4/5;background:var(--img-bg);overflow:hidden;display:grid;place-items:center;font-size:56px}
+.art img{width:100%;height:100%;object-fit:contain;padding:8%;transition:transform .6s var(--ease),opacity .4s;opacity:0}
+.art img.loaded{opacity:1}
+.card:hover .art img{transform:scale(1.06)}
+.body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cat{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
+.card h3{font-size:1.04rem;margin:0;line-height:1.3;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:.9rem;flex:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:var(--text);color:var(--bg);padding:13px 16px;border-radius:var(--radius-sm);font-weight:700;margin-top:12px;min-height:48px;transition:background .25s,transform .2s var(--ease)}
+.btn svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.card:hover .btn,.btn:focus-visible{background:var(--accent);color:#fff}
+.btn:hover svg{transform:translateX(4px)}
+.btn:active{transform:scale(.98)}
+.btn::after{content:"";position:absolute;inset:0;z-index:1} /* whole card is tappable */
+.featured .btn{background:var(--brand);color:#fff}
+@media (max-width:560px){.body{padding:12px 12px 14px}.card h3{font-size:.95rem}.card p{font-size:.84rem}.btn{padding:11px 12px}}
+
+.empty{display:none;text-align:center;padding:40px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
+.empty.show{display:block}
+.empty button{margin-top:10px;border:0;background:var(--chip);color:var(--text);padding:9px 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Footer ---------- */
+footer{margin:48px 0 0;padding:30px 0 40px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.86rem}
+footer .brand{justify-content:center;margin-bottom:10px}
+footer strong{color:var(--text)}
+.to-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(240,56,79,.35);cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s var(--ease)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Moesellz home">
+      <img src="/images/logo.svg" alt="" width="38" height="38">
+      <span class="wordmark">moe<span>sellz</span></span>
+    </a>
+    <form class="search" id="searchForm" role="search" onsubmit="return false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search finds… lamp, car, gift" aria-label="Search Amazon finds" autocomplete="off" enterkeyhint="search">
+      <button type="button" class="clear" id="clear" aria-label="Clear search">×</button>
+    </form>
+  </div>
+</header>
+
+<div class="wrap" id="top">
+  <div class="hero">
+    <div class="social-hello" id="hello"></div>
+    <h1>Finds that are <em>actually worth it</em></h1>
+    <p class="tag">The products from my videos, all in one place. Hand-picked for your desk, car, room, beauty routine and gift list.</p>
+    <a class="hero-cta" href="#featured">See the best finds ↓</a>
+  </div>
+
+  <section id="featured" aria-labelledby="featured-title">
+    <div class="sec-head">
+      <div>
+        <h2 id="featured-title">🔥 Best Amazon Finds</h2>
+        <p>The picks everyone asks about in the comments.</p>
+      </div>
+    </div>
+    <div class="featured" id="featuredGrid"></div>
+  </section>
+
+  <section id="all" aria-labelledby="all-title">
+    <div class="sec-head">
+      <div><h2 id="all-title">All finds</h2></div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <main class="grid" id="grid"></main>
+    <div class="empty" id="empty">
+      <div style="font-size:2rem">🔍</div>
+      <p>No finds match “<span id="emptyQ"></span>” yet.</p>
+      <button type="button" id="reset">Show everything</button>
+    </div>
+  </section>
+
+  <footer>
+    <a class="brand" href="#top"><img src="/images/logo.svg" alt="" width="32" height="32"><span class="wordmark" style="display:inline">moe<span>sellz</span></span></a>
+    <p><strong>As an Amazon Associate I earn from qualifying purchases.</strong></p>
+    <p>Prices and availability change, so check the current details on Amazon before you buy.</p>
+  </footer>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+// Replace with your Amazon Associates tracking ID (the one ending in -20).
+var TRACKING_ID = "YOURTAG-20";
+
+var PRODUCTS = [
+  {name:"Sunset Lamp Projection", img:"sunset-lamp-projection.jpg", featured:"Viral pick", cats:["Room","Gifts"], icon:"🌅", blurb:"Warm sunset glow for your wall, popular for bedrooms, dorms and photos.", q:"sunset projection lamp", url:"https://link.amazon/B0an3uLR2"},
+  {name:"Owala Water Bottle", img:"owala-water-bottle.jpg", featured:"Best seller", cats:["Gifts"], icon:"🥤", blurb:"A bottle people actually carry around, and an easy gift for almost anyone.", q:"Owala water bottle", url:"https://link.amazon/B0idYXxBs"},
+  {name:"360° Rotating Makeup & Skincare Organizer", img:"360-rotating-makeup-skincare-organizer.jpg", featured:"Fan favorite", cats:["Beauty"], icon:"💄", blurb:"Spins so everything is within reach and your vanity stays tidy.", q:"360 rotating makeup skincare organizer", url:"https://link.amazon/B08xGuNM0"},
+  {name:"Magnetic Phone Stand", img:"magnetic-phone-stand.jpg", cats:["Desk"], icon:"📱", blurb:"A flexible stand for video calls, recipes and filming, handy on any desk.", q:"magnetic phone stand desk setup", url:"https://link.amazon/B05Y6At2n"},
+  {name:"Rechargeable LED Motion Sensor Lights", img:"rechargeable-led-motion-sensor-lights.jpg", cats:["Room"], icon:"💡", blurb:"Stick-on lights that switch on when you walk by. Good for closets, stairs and hallways.", q:"rechargeable LED motion sensor light", url:"https://link.amazon/B0hZxTcUJ"},
+  {name:"Car Seat Gap Filler", img:"car-seat-gap-filler.jpg", cats:["Car"], icon:"🚗", blurb:"Catches phones, keys and fries before they slip between the seat and console.", q:"car seat gap filler", url:"https://link.amazon/B0cRAkqnq"},
+  {name:"8BitDo Micro Bluetooth Gamepad", img:"8bitdo-micro-bluetooth-gamepad.jpg", cats:["Gifts","Desk"], icon:"🎮", blurb:"A pocket-sized gamepad about the size of a key fob. An easy stocking stuffer for gamers.", q:"8BitDo Micro Bluetooth gamepad", url:"https://link.amazon/B02PQcYUf"},
+  {name:"Sol de Janeiro Jet Set Travel Shower Kit", img:"sol-de-janeiro-jet-set-travel-shower-kit.jpg", cats:["Beauty","Gifts"], icon:"🎁", blurb:"A ready-to-give body-care set with the brand’s signature scent.", q:"Sol de Janeiro Jet Set travel shower kit", url:"https://link.amazon/B07M45Gek"},
+  {name:"LANEIGE Lip Sleeping Mask (Sweet Candy)", img:"laneige-lip-sleeping-mask.jpg", cats:["Beauty","Gifts"], icon:"💋", blurb:"The viral overnight lip treatment for dry, flaky lips. A cute stocking stuffer that fits in any gift bag.", q:"LANEIGE lip sleeping mask sweet candy", asin:"B09HN81KVR"},
+  {name:"JBL Go 4 Portable Bluetooth Speaker", img:"jbl-go-4-bluetooth-speaker.jpg", cats:["Gifts","Desk"], icon:"🔊", blurb:"Pocket-sized speaker with punchy bass and up to 7 hours of playtime. An easy Christmas gift for him.", q:"JBL Go 4 portable bluetooth speaker", asin:"B0D1J6DKKH"}
+];
+
+var CATS = ["All","Desk","Car","Room","Beauty","Gifts"];
+var params = new URLSearchParams(location.search);
+var active = CATS.filter(function(c){ return c.toLowerCase() === (params.get("cat") || "").toLowerCase(); })[0] || "All";
+var query = params.get("q") || "";
+
+var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function link(q){
+  return "https://www.amazon.com/s?k=" + encodeURIComponent(q) + "&tag=" + encodeURIComponent(TRACKING_ID);
+}
+
+// Optimized, responsive images via Netlify Image CDN (WebP, sized per screen)
+function imgSrc(file, w){ return "/.netlify/images?url=/images/" + encodeURIComponent(file) + "&w=" + w + "&fm=webp&q=82"; }
+
+function makeCard(p, opts){
+  opts = opts || {};
+  var card = document.createElement("article");
+  card.className = "card reveal";
+  if(opts.featured && p.featured){
+    var b = document.createElement("span"); b.className = "badge"; b.textContent = p.featured; card.appendChild(b);
+  }
+  var art = document.createElement("div"); art.className = "art";
+  if(p.img){
+    var im = document.createElement("img");
+    im.src = imgSrc(p.img, 640);
+    im.srcset = imgSrc(p.img, 400) + " 400w, " + imgSrc(p.img, 640) + " 640w";
+    im.sizes = opts.featured ? "(max-width:820px) 82vw, 360px" : "(max-width:820px) 50vw, 360px";
+    im.alt = p.name; im.decoding = "async";
+    im.loading = opts.eager ? "eager" : "lazy";
+    im.onload = function(){ im.classList.add("loaded"); };
+    im.onerror = function(){ if(im.dataset.fallback) return; im.dataset.fallback = "1"; im.srcset = ""; im.src = "/images/" + p.img; };
+    art.appendChild(im);
+    if(im.complete) im.classList.add("loaded");
+  } else { art.textContent = p.icon; art.setAttribute("aria-hidden","true"); }
+  var body = document.createElement("div"); body.className = "body";
+  var cat = document.createElement("div"); cat.className = "cat"; cat.textContent = p.cats.join(" · ");
+  var h = document.createElement("h3"); h.textContent = p.name;
+  var d = document.createElement("p"); d.textContent = p.blurb;
+  var a = document.createElement("a"); a.className = "btn";
+  a.innerHTML = "Shop on Amazon " + ARROW;
+  a.setAttribute("aria-label", "Shop " + p.name + " on Amazon");
+  a.href = p.url || (p.asin ? "https://www.amazon.com/dp/" + p.asin + "?tag=" + encodeURIComponent(TRACKING_ID) : link(p.q)); a.target = "_blank"; a.rel = "noopener sponsored nofollow";
+  body.appendChild(cat); body.appendChild(h); body.appendChild(d); body.appendChild(a);
+  card.appendChild(art); card.appendChild(body);
+  return card;
+}
+
+function renderFeatured(){
+  var box = document.getElementById("featuredGrid");
+  PRODUCTS.filter(function(p){ return p.featured; }).forEach(function(p, i){
+    box.appendChild(makeCard(p, {featured:true, eager:i === 0}));
+  });
+}
+
+function renderChips(){
+  var box = document.getElementById("chips");
+  box.innerHTML = "";
+  CATS.forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = c;
+    b.setAttribute("aria-pressed", String(c === active));
+    b.onclick = function(){ active = c; renderChips(); renderGrid(); syncUrl(); };
+    box.appendChild(b);
+  });
+}
+
+function matches(p){
+  if(active !== "All" && p.cats.indexOf(active) < 0) return false;
+  if(!query.trim()) return true;
+  var hay = (p.name + " " + p.blurb + " " + p.cats.join(" ") + " " + p.q).toLowerCase();
+  return query.toLowerCase().split(/\s+/).filter(Boolean).every(function(w){ return hay.indexOf(w) > -1; });
+}
+
+function renderGrid(){
+  var grid = document.getElementById("grid");
+  grid.innerHTML = "";
+  var list = PRODUCTS.filter(matches);
+  list.forEach(function(p){ grid.appendChild(makeCard(p)); });
+  document.getElementById("count").textContent = list.length + (list.length === 1 ? " find" : " finds");
+  document.getElementById("emptyQ").textContent = query || active;
+  document.getElementById("empty").classList.toggle("show", list.length === 0);
+  observe(grid.querySelectorAll(".reveal"));
+}
+
+function syncUrl(){
+  var u = new URLSearchParams();
+  if(query) u.set("q", query);
+  if(active !== "All") u.set("cat", active);
+  var s = u.toString();
+  history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+}
+
+// Reveal-on-scroll
+var io = "IntersectionObserver" in window ? new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {rootMargin:"0px 0px -40px 0px"}) : null;
+function observe(nodes){ nodes.forEach(function(n){ io ? io.observe(n) : n.classList.add("in"); }); }
+
+// Search
+var input = document.getElementById("q"), form = document.getElementById("searchForm"), timer;
+input.value = query; form.classList.toggle("has-value", !!query);
+input.addEventListener("input", function(){
+  query = input.value; form.classList.toggle("has-value", !!query);
+  clearTimeout(timer);
+  timer = setTimeout(function(){ renderGrid(); syncUrl(); }, 120);
+});
+input.addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ input.blur(); document.getElementById("all").scrollIntoView(); }
+});
+function resetAll(){ query = ""; input.value = ""; active = "All"; form.classList.remove("has-value"); renderChips(); renderGrid(); syncUrl(); }
+document.getElementById("clear").onclick = function(){ resetAll(); input.focus(); };
+document.getElementById("reset").onclick = resetAll;
+
+// Sticky header shadow + back-to-top
+var topbar = document.getElementById("topbar"), toTop = document.getElementById("toTop");
+window.addEventListener("scroll", function(){
+  var y = window.scrollY;
+  topbar.classList.toggle("scrolled", y > 8);
+  toTop.classList.toggle("show", y > 700);
+}, {passive:true});
+toTop.onclick = function(){ window.scrollTo({top:0, behavior:"smooth"}); };
+
+// Friendly welcome for visitors arriving from TikTok / Instagram
+(function(){
+  var ua = navigator.userAgent || "", ref = document.referrer || "", src = (params.get("utm_source") || params.get("src") || "").toLowerCase();
+  var from = /tiktok|musical_ly|bytedance/i.test(ua + ref) || src.indexOf("tiktok") > -1 ? "TikTok"
+           : /instagram/i.test(ua + ref) || src.indexOf("ig") === 0 || src.indexOf("instagram") > -1 ? "Instagram" : "";
+  if(from){
+    var el = document.getElementById("hello");
+    el.textContent = "👋 Hey " + from + " fam! Search the item from my video below";
+    el.classList.add("show");
+  }
+})();
+
+renderFeatured();
+renderChips();
+renderGrid();
+observe(document.querySelectorAll("#featuredGrid .reveal"));
+if(query || active !== "All") setTimeout(function(){ document.getElementById("all").scrollIntoView(); }, 50);
+</script>
+</body>
+</html>
