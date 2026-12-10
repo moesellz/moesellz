@@ -13,11 +13,9 @@
 <meta property="og:site_name" content="Moesellz">
 <meta property="og:title" content="Moesellz | Best Amazon Finds">
 <meta property="og:description" content="The finds from my videos, all in one place. Tap any pick to shop it on Amazon.">
-<meta property="og:url" content="https://moesellz.netlify.app/">
-<meta property="og:image" content="https://moesellz.netlify.app/images/sunset-lamp-projection.jpg">
+<meta property="og:url" content="https://moesellz.com/">
+<meta property="og:image" content="https://moesellz.com/images/sunset-lamp-projection.jpg">
 <meta name="twitter:card" content="summary_large_image">
-
-<link rel="preload" as="image" href="/.netlify/images?url=/images/sunset-lamp-projection.jpg&w=640&fm=webp&q=82">
 
 <style>
 :root{
@@ -230,8 +228,7 @@ function link(q){
 }
 
 // Optimized, responsive images via Netlify Image CDN (WebP, sized per screen)
-function imgSrc(file, w){ return "/.netlify/images?url=/images/" + encodeURIComponent(file) + "&w=" + w + "&fm=webp&q=82"; }
-
+function imgSrc(file, w){ return "/images/" + encodeURIComponent(file); }
 function makeCard(p, opts){
   opts = opts || {};
   var card = document.createElement("article");
