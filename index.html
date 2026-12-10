@@ -261,6 +261,8 @@ function makeCard(p, opts){
   a.href = p.url || (p.asin ? "https://www.amazon.com/dp/" + p.asin + "?tag=" + encodeURIComponent(TRACKING_ID) : link(p.q)); a.target = "_blank"; a.rel = "noopener sponsored nofollow";
   body.appendChild(cat); body.appendChild(h); body.appendChild(d); body.appendChild(a);
   card.appendChild(art); card.appendChild(body);
+    card.style.cursor = "pointer";
+  card.addEventListener("click", function(e){ if(e.target.closest("a")) return; a.click(); });
   return card;
 }
 
