@@ -226,7 +226,8 @@ var query = params.get("q") || "";
 
 var ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-function link(q){
+function isNew(p){ return p.added && (Date.now() - new Date(p.added).getTime()) < 7 * 86400000; }
+  function link(q){
   return "https://www.amazon.com/s?k=" + encodeURIComponent(q) + "&tag=" + encodeURIComponent(TRACKING_ID);
 }
 
@@ -342,14 +343,16 @@ window.addEventListener("scroll", function(){
 }, {passive:true});
 toTop.onclick = function(){ window.scrollTo({top:0, behavior:"smooth"}); };
 
-// Friendly welcome for visitors arriving from TikTok / Instagram
+// Friendly welcome for visitors arriving from Pinterest / TikTok / Instagram
 (function(){
   var ua = navigator.userAgent || "", ref = document.referrer || "", src = (params.get("utm_source") || params.get("src") || "").toLowerCase();
-  var from = /tiktok|musical_ly|bytedance/i.test(ua + ref) || src.indexOf("tiktok") > -1 ? "TikTok"
-           : /instagram/i.test(ua + ref) || src.indexOf("ig") === 0 || src.indexOf("instagram") > -1 ? "Instagram" : "";
+  var from = "";
+  if(/pinterest/i.test(ua + ref) || src === "pin" || src.indexOf("pinterest") > -1) from = "Pinterest";
+  else if(/tiktok|musical_ly|bytedance/i.test(ua + ref) || src.indexOf("tiktok") > -1 || src === "tt") from = "TikTok";
+  else if(/instagram/i.test(ua + ref) || src.indexOf("ig") === 0 || src.indexOf("instagram") > -1) from = "Instagram";
   if(from){
     var el = document.getElementById("hello");
-    el.textContent = "👋 Hey " + from + " fam! Search the item from my video below";
+    el.textContent = from === "Pinterest" ? "👋 Hey Pinterest! Find the pin you tapped below" : "👋 Hey " + from + " fam! Search the item from my video below";
     el.classList.add("show");
   }
 })();
