@@ -301,7 +301,7 @@ function matches(p){
 function renderGrid(){
   var grid = document.getElementById("grid");
   grid.innerHTML = "";
-  var list = PRODUCTS.filter(matches);
+  var list = PRODUCTS.filter(matches).sort(function(a, b){ return a.name.localeCompare(b.name, undefined, {sensitivity:"base", numeric:true}); });
   list.forEach(function(p){ grid.appendChild(makeCard(p)); });
   document.getElementById("count").textContent = list.length + (list.length === 1 ? " find" : " finds");
   document.getElementById("emptyQ").textContent = query || active;
