@@ -223,7 +223,29 @@ var PRODUCTS = [
   {name:"JBL Go 4 Portable Bluetooth Speaker", img:"jbl-go-4-bluetooth-speaker.jpg", cats:["Gifts","Desk"], icon:"🔊", blurb:"Pocket-sized speaker with punchy bass and up to 7 hours of playtime. An easy Christmas gift for him.", q:"JBL Go 4 portable bluetooth speaker", asin:"B0D1J6DKKH"}
 ];
 
-var CATS = ["All","Desk","Car","Room","Beauty","Gifts"];
+var EXTRA_CATS = [
+  {find:"hydro flask", add:["Secret Santa","For Him","For Her"]},
+  {find:"owala", add:["Secret Santa","For Her"]},
+  {find:"lego", add:["For Her","For Him"]},
+  {find:"sunset", add:["For Her"]},
+  {find:"makeup", add:["For Her"]},
+  {find:"laneige", add:["Secret Santa","For Her"]},
+  {find:"sol de janeiro", add:["For Her"]},
+  {find:"8bitdo", add:["Secret Santa","For Him"]},
+  {find:"jbl", add:["Secret Santa","For Him"]},
+  {find:"phone stand", add:["Secret Santa"]},
+  {find:"vacuum", add:["For Him"]},
+  {find:"car seat", add:["For Him"]},
+  {find:"anker", add:["For Him","For Her"]}
+];
+PRODUCTS.forEach(function(p){
+  EXTRA_CATS.forEach(function(r){
+    if(p.name.toLowerCase().indexOf(r.find) > -1){
+      r.add.forEach(function(c){ if(p.cats.indexOf(c) < 0) p.cats.push(c); });
+    }
+  });
+});
+var CATS = ["All","Gifts","Secret Santa","For Him","For Her","Desk","Car","Room","Beauty"];
 var params = new URLSearchParams(location.search);
 var active = CATS.filter(function(c){ return c.toLowerCase() === (params.get("cat") || "").toLowerCase(); })[0] || "All";
 var query = params.get("q") || "";
@@ -258,7 +280,7 @@ function makeCard(p, opts){
     if(im.complete) im.classList.add("loaded");
   } else { art.textContent = p.icon; art.setAttribute("aria-hidden","true"); }
   var body = document.createElement("div"); body.className = "body";
-  var cat = document.createElement("div"); cat.className = "cat"; cat.textContent = p.cats.join(" · ");
+  var cat = document.createElement("div"); cat.className = "cat"; cat.textContent = p.cats.slice(0,2).join(" · ");
   var h = document.createElement("h3"); h.textContent = p.name;
   var d = document.createElement("p"); d.textContent = p.blurb;
   var a = document.createElement("a"); a.className = "btn";
